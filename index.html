@@ -441,9 +441,16 @@
 
         .results-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
             margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
         }
 
         .result-item {
@@ -678,8 +685,17 @@
                 justify-content: center;
             }
             
-            .results-grid {
-                grid-template-columns: 1fr;
+            .results-section {
+                padding: 1.5rem;
+            }
+            
+            .result-item {
+                padding: 1.25rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .result-time {
+                font-size: 1.75rem;
             }
         }
     </style>
@@ -999,13 +1015,13 @@
             
             // Update title and icon based on type
             if (type === 'bedtime') {
-                resultsTitle.textContent = '🎯 Your Perfect Bedtimes Are Ready!';
+                resultsTitle.textContent = 'Your Perfect Bedtimes';
                 resultsSubtitle.textContent = 'Choose one of these times to wake up refreshed!';
-                resultsIcon.textContent = '😴';
+                resultsIcon.textContent = '🌙';
             } else {
-                resultsTitle.textContent = '☀️ Your Perfect Wake Times Are Here!';
+                resultsTitle.textContent = 'Your Perfect Wake Times';
                 resultsSubtitle.textContent = 'Wake up naturally and feel amazing!';
-                resultsIcon.textContent = '⏰';
+                resultsIcon.textContent = '☀️';
             }
             
             // Clear previous results
@@ -1032,8 +1048,8 @@
             // Update explanation with more engaging text
             const referenceTimeString = formatTime(referenceTime);
             explanationText.textContent = type === 'bedtime' ? 
-                `🎉 Perfect! To wake up at ${referenceTimeString} feeling refreshed and energized, choose one of these scientifically-calculated bedtimes. The recommended option gives you the ideal 7.5 hours of sleep!` :
-                `🌟 Excellent! If you go to bed at ${referenceTimeString}, these wake-up times align with your natural sleep cycles. You'll feel more alert and ready to start your day!`;
+                `To wake up at ${referenceTimeString} feeling refreshed and energized, choose one of these scientifically-calculated bedtimes. The recommended option gives you the ideal 7.5 hours of sleep!` :
+                `If you go to bed at ${referenceTimeString}, these wake-up times align with your natural sleep cycles. You'll feel more alert and ready to start your day!`;
             
             // Show results with celebration effect
             resultsSection.classList.add('active');
@@ -1049,10 +1065,10 @@
 
         function getQualityLabel(cycles) {
             switch(cycles) {
-                case 4: return '💪 Minimum Rest';
-                case 5: return '✨ Perfect Balance';
-                case 6: return '🛌 Deep Recovery';
-                default: return '😴 Sleep Cycle';
+                case 4: return 'Minimum Rest';
+                case 5: return 'Perfect Balance';
+                case 6: return 'Deep Recovery';
+                default: return 'Sleep Cycle';
             }
         }
 
