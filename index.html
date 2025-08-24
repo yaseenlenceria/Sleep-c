@@ -33,6 +33,11 @@
     <meta property="twitter:description" content="#1 Sleep Cycle Calculator! Calculate perfect bedtime & wake up times. Free, accurate & science-based.">
     <meta property="twitter:image" content="https://sleeycycle.io/images/sleep-calculator-preview.jpg">
     
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -186,62 +191,180 @@
         }
 
         :root {
-            --primary-bg: #1a1d29;
-            --secondary-bg: #252836;
-            --card-bg: #2a2d3a;
-            --accent-green: #4ade80;
-            --accent-blue: #3b82f6;
+            --primary-bg: #0f0f23;
+            --secondary-bg: #1a1a2e;
+            --tertiary-bg: #16213e;
+            --card-bg: #162447;
+            --card-hover-bg: #1f2b5b;
+            --accent-primary: #00d4ff;
+            --accent-secondary: #7c3aed;
+            --accent-tertiary: #06ffa5;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-tertiary: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-accent: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             --text-primary: #ffffff;
-            --text-secondary: #9ca3af;
-            --text-muted: #6b7280;
-            --border-color: #374151;
-            --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            --border-radius: 12px;
-            --transition: all 0.3s ease;
+            --text-secondary: #b8c5d6;
+            --text-muted: #8892b0;
+            --text-accent: #64ffda;
+            --border-color: #233554;
+            --shadow-small: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-large: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-glow: 0 0 40px rgba(100, 255, 218, 0.3);
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --animation-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, var(--primary-bg) 0%, #232741 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--primary-bg);
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.7;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
+            position: relative;
+        }
+
+        /* Floating Elements Background */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(100, 255, 218, 0.1), rgba(124, 58, 237, 0.1));
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: -10s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            bottom: 30%;
+            right: 20%;
+            animation-delay: -15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0px) rotate(180deg); }
+            75% { transform: translateY(-10px) rotate(270deg); }
         }
 
         header {
             text-align: center;
-            margin-bottom: 3rem;
-            padding: 2rem 0;
+            margin-bottom: 4rem;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
         }
 
         h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            background-size: 300% 300%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            animation: gradientShift 6s ease infinite;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-shadow: 0 0 30px rgba(100, 255, 218, 0.3);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .subtitle {
-            font-size: clamp(1rem, 3vw, 1.25rem);
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
             color: var(--text-secondary);
-            max-width: 600px;
+            max-width: 800px;
             margin: 0 auto;
+            font-weight: 400;
+            line-height: 1.6;
+            letter-spacing: 0.01em;
+        }
+
+        .highlight-text {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
         }
 
         .calculator-container {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 2rem;
-            margin-bottom: 3rem;
+            gap: 2.5rem;
+            margin-bottom: 4rem;
         }
 
         @media (min-width: 768px) {
@@ -251,124 +374,174 @@
         }
 
         .calculator-card {
-            background: var(--card-bg);
+            background: rgba(22, 36, 71, 0.8);
+            backdrop-filter: blur(20px);
             border-radius: var(--border-radius);
-            padding: 2rem;
+            padding: 2.5rem;
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-large);
             transition: var(--transition);
+            position: relative;
+            overflow: hidden;
         }
 
-        .calculator-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .card-icon {
-            width: 24px;
-            height: 24px;
-            margin-right: 0.75rem;
+        .calculator-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
             opacity: 0.8;
         }
 
+        .calculator-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-large), var(--shadow-glow);
+            background: rgba(31, 43, 91, 0.9);
+            border-color: var(--accent-primary);
+        }
+
+        .card-header {
+            margin-bottom: 2rem;
+        }
+
         .card-title {
-            font-size: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
             font-weight: 600;
             color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 400;
         }
 
         .time-input-group {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
         }
 
         .time-select {
             background: var(--secondary-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
             color: var(--text-primary);
-            font-size: 1.25rem;
+            font-size: 1.4rem;
             font-weight: 600;
-            padding: 0.75rem 0.5rem;
+            padding: 1rem 0.75rem;
             text-align: center;
-            min-width: 70px;
+            min-width: 80px;
             transition: var(--transition);
+            outline: none;
         }
 
         .time-select:focus {
-            outline: none;
-            border-color: var(--accent-green);
-            box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2);
+            transform: scale(1.05);
         }
 
         .time-separator {
-            font-size: 1.5rem;
+            font-size: 2rem;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: var(--text-accent);
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
         }
 
         .period-toggle {
             display: flex;
             background: var(--secondary-bg);
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
             overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .period-toggle:hover {
+            border-color: var(--accent-primary);
         }
 
         .period-btn {
             background: transparent;
             border: none;
             color: var(--text-secondary);
-            padding: 0.75rem 1rem;
+            padding: 1rem 1.5rem;
             font-weight: 600;
+            font-size: 1rem;
             cursor: pointer;
             transition: var(--transition);
             flex: 1;
+            position: relative;
         }
 
         .period-btn.active {
-            background: var(--accent-green);
+            background: var(--gradient-primary);
             color: white;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .period-btn:hover:not(.active) {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--text-accent);
         }
 
         .calculate-btn {
             width: 100%;
-            background: linear-gradient(135deg, var(--accent-green), #22c55e);
+            background: var(--gradient-primary);
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             color: white;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            padding: 1rem;
+            padding: 1.25rem 2rem;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
         }
 
         .calculate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(74, 222, 128, 0.3);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-large), 0 0 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .calculate-btn:hover::before {
+            left: 100%;
         }
 
         .results-section {
-            background: linear-gradient(135deg, var(--card-bg), #2d3142);
+            background: rgba(22, 36, 71, 0.95);
+            backdrop-filter: blur(30px);
             border-radius: var(--border-radius);
-            padding: 2.5rem;
-            border: 2px solid var(--accent-green);
-            box-shadow: 0 20px 40px rgba(74, 222, 128, 0.1), var(--shadow);
-            margin-bottom: 3rem;
+            padding: 3rem;
+            border: 2px solid var(--accent-primary);
+            box-shadow: var(--shadow-large), var(--shadow-glow);
+            margin-bottom: 4rem;
             display: none;
             position: relative;
             overflow: hidden;
@@ -381,8 +554,8 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue), var(--accent-green));
-            animation: shimmer 2s ease-in-out infinite;
+            background: var(--gradient-primary);
+            animation: shimmer 3s ease-in-out infinite;
         }
 
         @keyframes shimmer {
@@ -392,13 +565,13 @@
 
         .results-section.active {
             display: block;
-            animation: slideInScale 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: slideInScale 0.8s var(--animation-bounce);
         }
 
         @keyframes slideInScale {
             0% {
                 opacity: 0;
-                transform: translateY(30px) scale(0.9);
+                transform: translateY(50px) scale(0.8);
             }
             100% {
                 opacity: 1;
@@ -408,69 +581,73 @@
 
         .results-header {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
         }
 
         .results-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            animation: bounce 1s ease-in-out;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(100, 255, 218, 0.5));
         }
 
         @keyframes bounce {
             0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
         }
 
         .results-title {
-            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
             font-weight: 700;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .results-subtitle {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             color: var(--text-secondary);
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
         }
 
         .results-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
         }
 
         @media (max-width: 768px) {
             .results-grid {
                 grid-template-columns: 1fr;
-                gap: 1rem;
+                gap: 1.5rem;
             }
         }
 
         .result-item {
-            background: linear-gradient(135deg, var(--secondary-bg), #323544);
-            border-radius: 12px;
-            padding: 2rem 1.5rem;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
             text-align: center;
             border: 2px solid transparent;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: var(--transition);
             position: relative;
             overflow: hidden;
-            animation: fadeInUp 0.6s ease forwards;
-            animation-delay: calc(var(--delay) * 0.1s);
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: calc(var(--delay) * 0.15s);
             opacity: 0;
-            transform: translateY(20px);
-            min-height: 180px;
+            transform: translateY(30px);
+            min-height: 200px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 0.75rem;
+            gap: 1rem;
         }
 
         .result-item:nth-child(1) { --delay: 1; }
@@ -491,236 +668,318 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(135deg, rgba(74, 222, 128, 0.1), rgba(59, 130, 246, 0.1));
+            background: var(--gradient-tertiary);
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.4s ease;
         }
 
         .result-item:hover {
-            transform: translateY(-8px) scale(1.05);
-            border-color: var(--accent-green);
-            box-shadow: 0 15px 35px rgba(74, 222, 128, 0.3);
+            transform: translateY(-12px) scale(1.05);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-large), 0 0 40px rgba(79, 172, 254, 0.3);
         }
 
         .result-item:hover::before {
-            opacity: 1;
+            opacity: 0.1;
         }
 
         .result-item.recommended {
-            border-color: var(--accent-green);
-            background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), var(--secondary-bg));
+            border-color: var(--accent-tertiary);
+            background: rgba(6, 255, 165, 0.05);
             position: relative;
         }
 
         .result-item.recommended::after {
-            content: '⭐ RECOMMENDED';
+            content: 'RECOMMENDED';
             position: absolute;
-            top: -1px;
+            top: -2px;
             left: 50%;
             transform: translateX(-50%);
-            background: var(--accent-green);
+            background: var(--gradient-accent);
             color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 0 0 8px 8px;
-            font-size: 0.75rem;
+            padding: 0.4rem 1rem;
+            border-radius: 0 0 12px 12px;
+            font-size: 0.8rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow-medium);
         }
 
         .result-time {
-            font-size: clamp(1.5rem, 4vw, 2rem);
-            font-weight: 700;
-            color: var(--accent-green);
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            font-weight: 800;
+            color: var(--accent-primary);
             margin-bottom: 0.5rem;
-            text-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            font-family: 'Inter', sans-serif;
         }
 
         .result-cycles {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: var(--text-secondary);
             font-weight: 500;
+            margin-bottom: 0.5rem;
         }
 
         .result-badge {
             display: inline-block;
-            background: rgba(74, 222, 128, 0.2);
-            color: var(--accent-green);
-            padding: 0.25rem 0.5rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
+            background: rgba(100, 255, 218, 0.15);
+            color: var(--accent-tertiary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-top: 0.5rem;
-            border: 1px solid rgba(74, 222, 128, 0.3);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            backdrop-filter: blur(10px);
         }
 
         .result-explanation {
-            background: var(--secondary-bg);
-            border-radius: 8px;
-            padding: 1rem;
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 1.5rem;
             border: 1px solid var(--border-color);
             text-align: center;
+            margin-bottom: 2rem;
         }
 
         .explanation-text {
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 1rem;
+            line-height: 1.6;
         }
 
         .share-section {
             text-align: center;
-            margin-top: 1.5rem;
         }
 
         .share-btn {
-            background: var(--accent-blue);
+            background: var(--gradient-secondary);
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             color: white;
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
-            margin: 0 0.25rem;
+            margin: 0 0.5rem;
+            box-shadow: var(--shadow-medium);
         }
 
         .share-btn:hover {
-            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
         }
 
         .tips-section {
-            background: var(--card-bg);
+            background: rgba(22, 36, 71, 0.8);
+            backdrop-filter: blur(20px);
             border-radius: var(--border-radius);
-            padding: 2rem;
+            padding: 3rem;
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow);
-            margin-bottom: 3rem;
+            box-shadow: var(--shadow-large);
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tips-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-secondary);
         }
 
         .tips-title {
-            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
             font-weight: 600;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
             text-align: center;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .tips-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            gap: 2rem;
         }
 
         .tip-item {
-            background: var(--secondary-bg);
-            border-radius: 8px;
-            padding: 1.5rem;
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            padding: 2rem;
             border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-tertiary);
+        }
+
+        .tip-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-large);
         }
 
         .tip-title {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 600;
-            margin-bottom: 0.75rem;
-            color: var(--accent-green);
+            margin-bottom: 1rem;
+            color: var(--accent-tertiary);
         }
 
         .tip-text {
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         .faq-section {
-            background: var(--card-bg);
+            background: rgba(22, 36, 71, 0.8);
+            backdrop-filter: blur(20px);
             border-radius: var(--border-radius);
-            padding: 2rem;
+            padding: 3rem;
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow);
-            margin-bottom: 3rem;
+            box-shadow: var(--shadow-large);
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
         }
 
         .faq-title {
-            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
             font-weight: 600;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
             text-align: center;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .faq-item {
             border-bottom: 1px solid var(--border-color);
-            padding: 1rem 0;
+            padding: 1.5rem 0;
+            transition: var(--transition);
         }
 
         .faq-item:last-child {
             border-bottom: none;
         }
 
+        .faq-item:hover {
+            padding-left: 1rem;
+        }
+
         .faq-question {
             font-weight: 600;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
             color: var(--text-primary);
+            font-size: 1.05rem;
         }
 
         .faq-answer {
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
 
         footer {
             text-align: center;
-            padding: 2rem 0;
+            padding: 3rem 0;
             border-top: 1px solid var(--border-color);
             color: var(--text-muted);
-            font-size: 0.875rem;
+            font-size: 0.9rem;
+            background: rgba(15, 15, 35, 0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        .footer-highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
         }
 
         .hidden {
             display: none;
         }
 
+        /* Enhanced Mobile Styles */
         @media (max-width: 768px) {
             .container {
-                padding: 10px;
+                padding: 15px;
             }
             
             header {
-                margin-bottom: 2rem;
-                padding: 1rem 0;
+                margin-bottom: 3rem;
+                padding: 2rem 0;
             }
             
             h1 {
-                font-size: 2rem;
+                font-size: 2.2rem;
                 line-height: 1.2;
             }
             
             .subtitle {
-                font-size: 0.95rem;
-                padding: 0 10px;
+                font-size: 1rem;
+                padding: 0 15px;
             }
             
             .calculator-container {
-                gap: 1rem;
+                gap: 1.5rem;
             }
             
             .calculator-card {
-                padding: 1.25rem;
-                border-radius: 8px;
+                padding: 2rem 1.5rem;
+                border-radius: 16px;
             }
             
             .card-title {
-                font-size: 1.1rem;
+                font-size: 1.3rem;
             }
             
             .time-input-group {
                 flex-direction: column;
-                gap: 0.75rem;
+                gap: 1rem;
                 align-items: stretch;
             }
             
             .time-select {
-                font-size: 1.1rem;
-                padding: 0.75rem;
+                font-size: 1.2rem;
+                padding: 1rem;
                 min-width: auto;
                 width: 100%;
-                text-align: center;
             }
             
             .time-separator {
@@ -733,28 +992,28 @@
             }
             
             .period-btn {
-                padding: 0.75rem;
+                padding: 1rem;
                 font-size: 1rem;
             }
             
             .calculate-btn {
                 font-size: 1rem;
-                padding: 1rem;
+                padding: 1.25rem;
                 margin-top: 1rem;
             }
             
             .results-section {
-                padding: 1rem;
-                margin-bottom: 2rem;
-                border-radius: 8px;
+                padding: 2rem 1.5rem;
+                margin-bottom: 3rem;
+                border-radius: 16px;
             }
             
             .results-icon {
-                font-size: 2.5rem;
+                font-size: 3rem;
             }
             
             .results-title {
-                font-size: 1.5rem;
+                font-size: 1.8rem;
                 line-height: 1.3;
             }
             
@@ -764,26 +1023,26 @@
             }
             
             .results-grid {
-                gap: 0.75rem;
-                margin-bottom: 1.5rem;
+                gap: 1rem;
+                margin-bottom: 2rem;
             }
             
             .result-item {
-                padding: 1.5rem 1rem;
+                padding: 2rem 1.5rem;
                 margin-bottom: 0;
-                border-radius: 8px;
-                min-height: 160px;
-                gap: 0.5rem;
+                border-radius: 12px;
+                min-height: 180px;
+                gap: 0.75rem;
             }
             
             .result-item.recommended::after {
                 font-size: 0.7rem;
-                padding: 0.2rem 0.5rem;
+                padding: 0.3rem 0.6rem;
             }
             
             .result-time {
-                font-size: 1.5rem;
-                margin-bottom: 0.25rem;
+                font-size: 1.6rem;
+                margin-bottom: 0.5rem;
             }
             
             .result-cycles {
@@ -791,136 +1050,145 @@
             }
             
             .result-badge {
-                font-size: 0.7rem;
-                padding: 0.2rem 0.4rem;
-                margin-top: 0.25rem;
+                font-size: 0.75rem;
+                padding: 0.3rem 0.6rem;
+                margin-top: 0.5rem;
             }
             
             .result-explanation {
-                padding: 0.75rem;
-                border-radius: 6px;
-            }
-            
-            .explanation-text {
-                font-size: 0.85rem;
-                line-height: 1.5;
-            }
-            
-            .share-section {
-                margin-top: 1rem;
-            }
-            
-            .share-btn {
-                padding: 0.5rem 0.75rem;
-                font-size: 0.8rem;
-                margin: 0.25rem;
-                border-radius: 4px;
-            }
-            
-            .tips-section, .faq-section {
-                padding: 1.25rem;
-                margin-bottom: 2rem;
+                padding: 1rem;
                 border-radius: 8px;
             }
             
+            .explanation-text {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+            
+            .share-section {
+                margin-top: 1.5rem;
+            }
+            
+            .share-btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+                margin: 0.25rem;
+                border-radius: 6px;
+            }
+            
+            .tips-section, .faq-section {
+                padding: 2rem 1.5rem;
+                margin-bottom: 3rem;
+                border-radius: 16px;
+            }
+            
             .tips-title, .faq-title {
-                font-size: 1.3rem;
-                margin-bottom: 1rem;
+                font-size: 1.6rem;
+                margin-bottom: 1.5rem;
             }
             
             .tips-grid {
                 grid-template-columns: 1fr;
-                gap: 1rem;
+                gap: 1.5rem;
             }
             
             .tip-item {
-                padding: 1rem;
-                border-radius: 6px;
+                padding: 1.5rem;
+                border-radius: 8px;
             }
             
             .tip-title {
+                font-size: 1.1rem;
+                margin-bottom: 0.75rem;
+            }
+            
+            .tip-text {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+            
+            .faq-item {
+                padding: 1rem 0;
+            }
+            
+            .faq-question {
                 font-size: 1rem;
                 margin-bottom: 0.5rem;
             }
             
-            .tip-text {
-                font-size: 0.85rem;
-                line-height: 1.5;
-            }
-            
-            .faq-item {
-                padding: 0.75rem 0;
-            }
-            
-            .faq-question {
-                font-size: 0.95rem;
-                margin-bottom: 0.25rem;
-            }
-            
             .faq-answer {
-                font-size: 0.85rem;
-                line-height: 1.5;
+                font-size: 0.9rem;
+                line-height: 1.6;
             }
             
             footer {
-                padding: 1.5rem 0;
-                font-size: 0.8rem;
-                line-height: 1.4;
+                padding: 2rem 0;
+                font-size: 0.85rem;
+                line-height: 1.5;
             }
         }
         
         @media (max-width: 480px) {
             .container {
-                padding: 8px;
+                padding: 10px;
             }
             
             h1 {
-                font-size: 1.75rem;
+                font-size: 2rem;
             }
             
             .subtitle {
-                font-size: 0.9rem;
+                font-size: 0.95rem;
             }
             
             .calculator-card {
-                padding: 1rem;
+                padding: 1.5rem 1rem;
             }
             
             .time-select {
-                font-size: 1rem;
-                padding: 0.6rem;
+                font-size: 1.1rem;
+                padding: 0.875rem;
             }
             
             .calculate-btn {
                 font-size: 0.95rem;
-                padding: 0.875rem;
+                padding: 1.125rem;
             }
             
             .results-section {
-                padding: 0.75rem;
+                padding: 1.5rem 1rem;
             }
             
             .results-title {
-                font-size: 1.3rem;
+                font-size: 1.5rem;
             }
             
             .result-item {
-                padding: 1.25rem 0.75rem;
-                min-height: 140px;
+                padding: 1.75rem 1rem;
+                min-height: 160px;
             }
             
             .result-time {
-                font-size: 1.3rem;
+                font-size: 1.4rem;
             }
         }
     </style>
 </head>
 <body>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
     <div class="container">
         <header>
-            <h1>🏆 Best Sleep Cycle Calculator Online</h1>
+            <h1>The World's Best Sleep Cycle Calculator</h1>
             <p class="subtitle">
-                The world's #1 sleep cycle calculator trusted by millions! Calculate perfect bedtime and wake up times with our free, science-based optimizer. Get personalized recommendations using proven 90-minute sleep cycles.
+                Experience the <span class="highlight-text">#1 sleep optimization tool</span> trusted by millions worldwide! 
+                Calculate perfect bedtime and wake up times with our <span class="highlight-text">science-based optimizer</span>. 
+                Get personalized recommendations using proven 90-minute sleep cycles for optimal health and productivity.
             </p>
         </header>
 
@@ -929,10 +1197,8 @@
                 <!-- Wake Up Time Calculator -->
                 <div class="calculator-card">
                     <div class="card-header">
-                        <svg class="card-icon" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-                        </svg>
-                        <h2 class="card-title">I want to wake up at...</h2>
+                        <h2 class="card-title">Perfect Wake Up Time</h2>
+                        <p class="card-subtitle">Choose your ideal morning routine</p>
                     </div>
                     
                     <div class="time-input-group">
@@ -950,9 +1216,6 @@
                     </div>
                     
                     <button class="calculate-btn" id="calculateBedtime">
-                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                        </svg>
                         Find My Perfect Bedtime
                     </button>
                 </div>
@@ -960,10 +1223,8 @@
                 <!-- Bedtime Calculator -->
                 <div class="calculator-card">
                     <div class="card-header">
-                        <svg class="card-icon" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5l-4-4V4h8v3.5l-4 4z"/>
-                        </svg>
-                        <h2 class="card-title">I want to go to bed at...</h2>
+                        <h2 class="card-title">Perfect Bedtime</h2>
+                        <p class="card-subtitle">Optimize your evening schedule</p>
                     </div>
                     
                     <div class="time-input-group">
@@ -981,9 +1242,6 @@
                     </div>
                     
                     <button class="calculate-btn" id="calculateWakeTime">
-                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                        </svg>
                         Find My Perfect Wake Time
                     </button>
                 </div>
@@ -994,7 +1252,7 @@
                 <div class="results-header">
                     <div class="results-icon" id="resultsIcon">🌙</div>
                     <h2 class="results-title" id="resultsTitle">Your Optimal Sleep Times</h2>
-                    <p class="results-subtitle" id="resultsSubtitle">Here are your personalized recommendations!</p>
+                    <p class="results-subtitle" id="resultsSubtitle">Here are your personalized recommendations based on science!</p>
                 </div>
                 <div class="results-grid" id="resultsGrid">
                     <!-- Results will be populated by JavaScript -->
@@ -1012,34 +1270,34 @@
 
             <!-- Sleep Tips Section -->
             <section class="tips-section">
-                <h2 class="tips-title">Sleep Health Tips</h2>
+                <h2 class="tips-title">Expert Sleep Health Tips</h2>
                 <div class="tips-grid">
                     <div class="tip-item">
-                        <h3 class="tip-title">Consistent Schedule</h3>
+                        <h3 class="tip-title">Consistent Sleep Schedule</h3>
                         <p class="tip-text">
-                            Go to bed and wake up at the same time every day, even on weekends. 
-                            This helps regulate your body's internal clock.
+                            Maintain the same bedtime and wake time every day, including weekends. 
+                            This synchronizes your circadian rhythm and improves sleep quality naturally.
                         </p>
                     </div>
                     <div class="tip-item">
-                        <h3 class="tip-title">Sleep Environment</h3>
+                        <h3 class="tip-title">Optimize Sleep Environment</h3>
                         <p class="tip-text">
-                            Keep your bedroom cool, dark, and quiet. Consider using blackout curtains 
-                            and a white noise machine for optimal sleep conditions.
+                            Create the perfect sleep sanctuary: keep your room cool (60-67°F), dark, and quiet. 
+                            Consider blackout curtains and white noise for deeper rest.
                         </p>
                     </div>
                     <div class="tip-item">
-                        <h3 class="tip-title">Pre-Sleep Routine</h3>
+                        <h3 class="tip-title">Pre-Sleep Ritual</h3>
                         <p class="tip-text">
-                            Establish a relaxing bedtime routine 30-60 minutes before sleep. 
-                            Avoid screens and stimulating activities.
+                            Develop a calming 30-60 minute bedtime routine. Avoid screens, try meditation, 
+                            reading, or gentle stretches to signal your brain it's time to wind down.
                         </p>
                     </div>
                     <div class="tip-item">
-                        <h3 class="tip-title">Avoid Caffeine</h3>
+                        <h3 class="tip-title">Smart Caffeine Timing</h3>
                         <p class="tip-text">
-                            Limit caffeine intake, especially 6 hours before bedtime. 
-                            Caffeine can interfere with your ability to fall asleep.
+                            Avoid caffeine 6-8 hours before bedtime. Even afternoon coffee can disrupt 
+                            your sleep cycles and reduce deep sleep quality.
                         </p>
                     </div>
                 </div>
@@ -1047,42 +1305,42 @@
 
             <!-- FAQ Section -->
             <section class="faq-section">
-                <h2 class="faq-title">Frequently Asked Questions</h2>
+                <h2 class="faq-title">Sleep Science FAQ</h2>
                 <div class="faq-item">
-                    <h3 class="faq-question">How long is a sleep cycle?</h3>
+                    <h3 class="faq-question">How long is a complete sleep cycle?</h3>
                     <p class="faq-answer">
-                        A complete sleep cycle typically lasts about 90 minutes. During this time, 
-                        you progress through different stages of sleep including light sleep, deep sleep, and REM sleep.
+                        A complete sleep cycle lasts approximately 90 minutes. During each cycle, 
+                        you progress through light sleep, deep sleep, and REM sleep stages, which are crucial for physical recovery and mental restoration.
                     </p>
                 </div>
                 <div class="faq-item">
-                    <h3 class="faq-question">How many sleep cycles do I need?</h3>
+                    <h3 class="faq-question">How many sleep cycles should I aim for each night?</h3>
                     <p class="faq-answer">
-                        Most adults need 4-6 complete sleep cycles per night, which equals 6-9 hours of sleep. 
-                        The optimal number varies by individual, but 5 cycles (7.5 hours) is often ideal.
+                        Most adults benefit from 4-6 complete sleep cycles per night (6-9 hours total). 
+                        Five cycles (7.5 hours) is often the sweet spot for optimal cognitive function and physical recovery.
                     </p>
                 </div>
                 <div class="faq-item">
-                    <h3 class="faq-question">Why is it better to wake up at the end of a sleep cycle?</h3>
+                    <h3 class="faq-question">Why does waking up at cycle completion feel better?</h3>
                     <p class="faq-answer">
-                        Waking up at the end of a sleep cycle, during light sleep, helps you feel more refreshed and alert. 
-                        Waking up during deep sleep can cause grogginess and sleep inertia.
+                        Waking up during light sleep at the end of a cycle helps you feel refreshed and alert. 
+                        Interrupting deep sleep causes grogginess and sleep inertia that can last hours.
                     </p>
                 </div>
                 <div class="faq-item">
-                    <h3 class="faq-question">Should I account for time to fall asleep?</h3>
+                    <h3 class="faq-question">How does this calculator account for falling asleep time?</h3>
                     <p class="faq-answer">
-                        Yes! Our calculator automatically accounts for 15 minutes to fall asleep. 
-                        If you typically take longer, adjust your bedtime accordingly.
+                        Our algorithm automatically includes a 15-minute buffer for falling asleep. 
+                        If you typically take longer to fall asleep, consider adjusting your bedtime accordingly for best results.
                     </p>
                 </div>
             </section>
         </main>
 
         <footer>
-            <p>&copy; 2024 SleepCycle.io - Best Sleep Cycle Calculator Online. Trusted by millions worldwide. Improve your sleep, improve your life.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8;">
-                🌟 Rated #1 Sleep Calculator | 🔬 Science-Based | 🆓 Always Free | 🚀 Used by 2M+ People Monthly
+            <p>&copy; 2024 <span class="footer-highlight">SleepCycle.io</span> - The World's Best Sleep Cycle Calculator Online</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.9;">
+                <span class="footer-highlight">Rated #1 Sleep Calculator</span> | Science-Based Algorithm | Always Free | Trusted by 2M+ Users Monthly
             </p>
         </footer>
     </div>
@@ -1100,7 +1358,28 @@
             initializePeriodToggles();
             bindEventListeners();
             loadSavedPreferences();
+            initializeAnimations();
         });
+
+        function initializeAnimations() {
+            // Add staggered animation to tip items
+            const tipItems = document.querySelectorAll('.tip-item');
+            tipItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+                item.classList.add('fade-in-up');
+            });
+
+            // Add hover effects to calculator cards
+            const calculatorCards = document.querySelectorAll('.calculator-card');
+            calculatorCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
 
         function initializeTimeSelects() {
             // Populate hour selects
@@ -1231,11 +1510,11 @@
             // Update title and icon based on type
             if (type === 'bedtime') {
                 resultsTitle.textContent = 'Your Perfect Bedtimes';
-                resultsSubtitle.textContent = 'Choose one of these times to wake up refreshed!';
+                resultsSubtitle.textContent = 'Choose one of these scientifically optimized times to wake up refreshed!';
                 resultsIcon.textContent = '🌙';
             } else {
                 resultsTitle.textContent = 'Your Perfect Wake Times';
-                resultsSubtitle.textContent = 'Wake up naturally and feel amazing!';
+                resultsSubtitle.textContent = 'Wake up naturally at the end of sleep cycles and feel amazing!';
                 resultsIcon.textContent = '☀️';
             }
             
@@ -1253,7 +1532,7 @@
                 
                 resultItem.innerHTML = `
                     <div class="result-time">${timeString}</div>
-                    <div class="result-cycles">${timeData.cycles} cycles (${timeData.hours}h)</div>
+                    <div class="result-cycles">${timeData.cycles} sleep cycles (${timeData.hours}h total)</div>
                     <div class="result-badge">${qualityLabel}</div>
                 `;
                 
@@ -1263,37 +1542,38 @@
             // Update explanation with more engaging text
             const referenceTimeString = formatTime(referenceTime);
             explanationText.textContent = type === 'bedtime' ? 
-                `To wake up at ${referenceTimeString} feeling refreshed and energized, choose one of these scientifically-calculated bedtimes. The recommended option gives you the ideal 7.5 hours of sleep!` :
-                `If you go to bed at ${referenceTimeString}, these wake-up times align with your natural sleep cycles. You'll feel more alert and ready to start your day!`;
+                `To wake up at ${referenceTimeString} feeling refreshed and energized, choose one of these scientifically-calculated bedtimes. The recommended option gives you the ideal 7.5 hours of sleep with perfect cycle alignment!` :
+                `If you go to bed at ${referenceTimeString}, these wake-up times align perfectly with your natural sleep cycles. You'll experience optimal cognitive function and feel more alert throughout your day!`;
             
-            // Show results with celebration effect
+            // Show results with enhanced animation
             resultsSection.classList.add('active');
             
-            // Add a slight delay before scrolling for the animation to start
+            // Add celebration effect
             setTimeout(() => {
                 resultsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 200);
-            
-            // Add confetti-like effect (simple celebration)
-            celebrateResults();
+                celebrateResults();
+            }, 300);
         }
 
         function getQualityLabel(cycles) {
             switch(cycles) {
-                case 4: return 'Minimum Rest';
-                case 5: return 'Perfect Balance';
-                case 6: return 'Deep Recovery';
+                case 4: return 'Minimum Recovery';
+                case 5: return 'Optimal Balance';
+                case 6: return 'Maximum Recovery';
                 default: return 'Sleep Cycle';
             }
         }
 
         function celebrateResults() {
-            // Simple celebration animation - could be enhanced with particles
+            // Enhanced celebration animation
             const resultsIcon = document.getElementById('resultsIcon');
-            resultsIcon.style.transform = 'scale(1.2)';
+            resultsIcon.style.transform = 'scale(1.3) rotate(10deg)';
+            resultsIcon.style.filter = 'drop-shadow(0 0 30px rgba(100, 255, 218, 0.8))';
+            
             setTimeout(() => {
-                resultsIcon.style.transform = 'scale(1)';
-            }, 300);
+                resultsIcon.style.transform = 'scale(1) rotate(0deg)';
+                resultsIcon.style.filter = 'drop-shadow(0 0 20px rgba(100, 255, 218, 0.5))';
+            }, 500);
         }
 
         function formatTime(date) {
@@ -1311,24 +1591,25 @@
             const resultsTitle = document.getElementById('resultsTitle').textContent;
             const resultItems = document.querySelectorAll('.result-item');
             
-            let shareText = `${resultsTitle}\n\n`;
+            let shareText = `${resultsTitle} 🌙\n\n`;
             resultItems.forEach(item => {
                 const time = item.querySelector('.result-time').textContent;
                 const cycles = item.querySelector('.result-cycles').textContent;
-                shareText += `${time} - ${cycles}\n`;
+                shareText += `⏰ ${time} - ${cycles}\n`;
             });
             
-            shareText += '\nCalculated with Sleep Cycle Calculator';
+            shareText += '\n✨ Calculated with SleepCycle.io - The World\'s Best Sleep Calculator!';
             
             if (navigator.share) {
                 navigator.share({
-                    title: 'My Sleep Schedule',
-                    text: shareText
+                    title: 'My Optimized Sleep Schedule',
+                    text: shareText,
+                    url: 'https://sleepcycle.io'
                 });
             } else {
                 // Fallback to clipboard
                 navigator.clipboard.writeText(shareText).then(() => {
-                    alert('Results copied to clipboard!');
+                    alert('Results copied to clipboard! Share your optimized sleep schedule with friends! 🌙');
                 });
             }
         }
@@ -1344,7 +1625,7 @@
             };
             
             localStorage.setItem('sleepCalculatorPreferences', JSON.stringify(preferences));
-            alert('Preferences saved!');
+            alert('Sleep preferences saved! Your personalized settings are now stored for future visits. 💤');
         }
 
         function loadSavedPreferences() {
@@ -1378,22 +1659,55 @@
             });
         }
 
-        // Detect user's timezone and time
-        function detectTimezone() {
-            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-            const now = new Date();
-            return { timezone, currentTime: now };
-        }
-
-        // Add smooth scrolling for better UX
+        // Enhanced smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+                    behavior: 'smooth',
+                    block: 'center'
                 });
             });
         });
+
+        // Add dynamic background effect
+        function createStarField() {
+            const starField = document.createElement('div');
+            starField.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: -2;
+                background: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                            radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.5), transparent),
+                            radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                            radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.5), transparent),
+                            radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+                background-repeat: repeat;
+                background-size: 200px 100px;
+                animation: sparkle 20s linear infinite;
+            `;
+            
+            document.body.appendChild(starField);
+        }
+
+        // Add sparkle animation
+        const sparkleCSS = `
+            @keyframes sparkle {
+                from { transform: translateX(0); }
+                to { transform: translateX(-200px); }
+            }
+        `;
+        
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = sparkleCSS;
+        document.head.appendChild(styleSheet);
+        
+        // Initialize starfield on load
+        window.addEventListener('load', createStarField);
     </script>
 </body>
 </html>
