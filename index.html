@@ -456,7 +456,7 @@
         .result-item {
             background: linear-gradient(135deg, var(--secondary-bg), #323544);
             border-radius: 12px;
-            padding: 1.5rem;
+            padding: 2rem 1.5rem;
             text-align: center;
             border: 2px solid transparent;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -466,6 +466,11 @@
             animation-delay: calc(var(--delay) * 0.1s);
             opacity: 0;
             transform: translateY(20px);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.75rem;
         }
 
         .result-item:nth-child(1) { --delay: 1; }
@@ -764,9 +769,11 @@
             }
             
             .result-item {
-                padding: 1rem;
+                padding: 1.5rem 1rem;
                 margin-bottom: 0;
                 border-radius: 8px;
+                min-height: 160px;
+                gap: 0.5rem;
             }
             
             .result-item.recommended::after {
@@ -898,7 +905,8 @@
             }
             
             .result-item {
-                padding: 0.75rem;
+                padding: 1.25rem 0.75rem;
+                min-height: 140px;
             }
             
             .result-time {
