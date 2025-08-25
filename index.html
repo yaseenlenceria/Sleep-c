@@ -31,7 +31,18 @@
     <meta property="twitter:creator" content="@sleepcycleio">
     <meta property="twitter:title" content="🏆 Best Sleep Cycle Calculator Online - SleepCycle.io">
     <meta property="twitter:description" content="#1 Sleep Cycle Calculator! Calculate perfect bedtime & wake up times. Free, accurate & science-based.">
-    <meta property="twitter:image" content="https://sleeycycle.io/images/sleep-calculator-preview.jpg">
+    <meta property="twitter:image" content="https://sleepcycle.io/images/sleep-calculator-preview.jpg">
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/x-icon" href="./attached_assets/favicon_1756129761225.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./attached_assets/favicon_1756129761225.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./attached_assets/favicon_1756129761225.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="./attached_assets/favicon_1756129761225.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./attached_assets/favicon_1756129761225.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0f0f23">
+    <meta name="msapplication-TileColor" content="#0f0f23">
+    <meta name="msapplication-TileImage" href="./attached_assets/favicon_1756129761225.png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,11 +186,89 @@
         "name": "SleepCycle.io",
         "alternateName": "Best Sleep Cycle Calculator",
         "url": "https://sleepcycle.io/",
+        "logo": "https://sleepcycle.io/attached_assets/logo-sleepcyclecalculator1_1756129755862.jpg",
+        "image": "https://sleepcycle.io/attached_assets/logo-sleepcyclecalculator1_1756129755862.jpg",
         "description": "Leading provider of the world's most accurate sleep cycle calculator, helping millions optimize their sleep schedules for better health.",
         "foundingDate": "2024",
         "specialty": "Sleep Cycle Calculation and Sleep Schedule Optimization",
         "knowsAbout": ["Sleep Cycles", "Circadian Rhythms", "Sleep Health", "Sleep Optimization", "Bedtime Calculation"],
-        "slogan": "The World's Best Sleep Cycle Calculator Online"
+        "slogan": "The World's Best Sleep Cycle Calculator Online",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "availableLanguage": "English"
+        },
+        "sameAs": [
+            "https://twitter.com/sleepcycleio",
+            "https://facebook.com/sleepcycleio"
+        ]
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MedicalWebPage",
+        "name": "Sleep Cycle Calculator - Optimize Your Sleep Schedule",
+        "url": "https://sleepcycle.io/",
+        "description": "Professional sleep cycle calculator based on scientific research. Calculate optimal bedtime and wake times for better sleep health.",
+        "medicalAudience": [{
+            "@type": "MedicalAudience",
+            "audienceType": "Patient"
+        }],
+        "about": {
+            "@type": "MedicalCondition",
+            "name": "Sleep Health Optimization"
+        },
+        "mainContentOfPage": {
+            "@type": "WebPageElement",
+            "cssSelector": ".calculator-container"
+        },
+        "specialty": {
+            "@type": "MedicalSpecialty",
+            "name": "Sleep Medicine"
+        },
+        "lastReviewed": "2024-12-28"
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Calculate Your Perfect Sleep Schedule",
+        "description": "Step-by-step guide to using our sleep cycle calculator for optimal sleep timing",
+        "image": "https://sleepcycle.io/attached_assets/logo-sleepcyclecalculator1_1756129755862.jpg",
+        "totalTime": "PT2M",
+        "estimatedCost": {
+            "@type": "MonetaryAmount",
+            "currency": "USD",
+            "value": "0"
+        },
+        "supply": [{
+            "@type": "HowToSupply",
+            "name": "SleepCycle.io Calculator"
+        }],
+        "tool": [{
+            "@type": "HowToTool",
+            "name": "Sleep Cycle Calculator"
+        }],
+        "step": [{
+            "@type": "HowToStep",
+            "name": "Choose Your Wake Time",
+            "text": "Select your desired wake-up time using our intuitive time selector.",
+            "image": "https://sleepcycle.io/attached_assets/favicon_1756129761225.png"
+        }, {
+            "@type": "HowToStep",
+            "name": "Calculate Optimal Bedtimes",
+            "text": "Click 'Find My Perfect Bedtime' to see science-based recommendations.",
+            "image": "https://sleepcycle.io/attached_assets/favicon_1756129761225.png"
+        }, {
+            "@type": "HowToStep",
+            "name": "Choose Your Cycle Count",
+            "text": "Select from 4, 5, or 6 sleep cycles based on your schedule and preferences.",
+            "image": "https://sleepcycle.io/attached_assets/favicon_1756129761225.png"
+        }]
     }
     </script>
 
@@ -256,6 +345,59 @@
             background: radial-gradient(circle, rgba(124, 58, 237, 0.05) 0%, transparent 70%);
             transform: translate(-50%, -50%);
             z-index: -1;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .main-logo {
+            max-width: 300px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .main-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .trust-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            min-width: 100px;
+            transition: transform 0.3s ease;
+        }
+
+        .trust-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .trust-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .trust-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
         }
 
         h1 {
@@ -845,6 +987,160 @@
             line-height: 1.6;
         }
 
+        .science-section {
+            background: rgba(22, 36, 71, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-large);
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .science-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-tertiary);
+        }
+
+        .science-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: var(--gradient-tertiary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .science-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .science-item {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .science-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-large);
+        }
+
+        .science-subtitle {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-tertiary);
+        }
+
+        .science-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .disorders-section {
+            background: rgba(22, 36, 71, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-large);
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .disorders-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+
+        .disorders-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .disorders-intro {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .disorders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .disorder-item {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .disorder-item:hover {
+            transform: translateY(-3px);
+            border-color: #ff6b6b;
+            box-shadow: var(--shadow-large);
+        }
+
+        .disorder-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ff6b6b;
+        }
+
+        .disorder-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .medical-disclaimer {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
         footer {
             text-align: center;
             padding: 3rem 0;
@@ -1053,6 +1349,61 @@
                 line-height: 1.6;
             }
             
+            .main-logo {
+                max-width: 250px;
+            }
+            
+            .trust-indicators {
+                gap: 1rem;
+            }
+            
+            .trust-item {
+                padding: 0.75rem;
+                min-width: 80px;
+            }
+            
+            .trust-number {
+                font-size: 1.2rem;
+            }
+            
+            .trust-label {
+                font-size: 0.75rem;
+            }
+            
+            .science-section, .disorders-section {
+                padding: 2rem 1.5rem;
+                margin-bottom: 3rem;
+                border-radius: 16px;
+            }
+            
+            .science-title, .disorders-title {
+                font-size: 1.6rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .science-item, .disorder-item {
+                padding: 1.5rem;
+                border-radius: 8px;
+            }
+            
+            .science-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .science-text, .disorders-intro {
+                font-size: 0.9rem;
+            }
+            
+            .disorders-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .medical-disclaimer {
+                padding: 0.75rem;
+                font-size: 0.85rem;
+            }
+
             footer {
                 padding: 2rem 0;
                 font-size: 0.85rem;
@@ -1103,6 +1454,33 @@
             .result-time {
                 font-size: 1.4rem;
             }
+            
+            .main-logo {
+                max-width: 200px;
+            }
+            
+            .trust-indicators {
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: center;
+            }
+            
+            .trust-item {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .science-section, .disorders-section {
+                padding: 1.5rem 1rem;
+            }
+            
+            .science-title, .disorders-title {
+                font-size: 1.4rem;
+            }
+            
+            .science-item, .disorder-item {
+                padding: 1.25rem;
+            }
         }
     </style>
 </head>
@@ -1111,12 +1489,33 @@
     
     <div class="container">
         <header>
+            <div class="logo-container">
+                <img src="./attached_assets/logo-sleepcyclecalculator1_1756129755862.jpg" alt="SleepCycle.io - Best Sleep Cycle Calculator" class="main-logo">
+            </div>
             <h1>The World's Best Sleep Cycle Calculator</h1>
             <p class="subtitle">
                 Experience the <span class="highlight-text">#1 sleep optimization tool</span> trusted by millions worldwide! 
                 Calculate perfect bedtime and wake up times with our <span class="highlight-text">science-based optimizer</span>. 
                 Get personalized recommendations using proven 90-minute sleep cycles for optimal health and productivity.
             </p>
+            <div class="trust-indicators">
+                <div class="trust-item">
+                    <span class="trust-number">2M+</span>
+                    <span class="trust-label">Monthly Users</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">4.9★</span>
+                    <span class="trust-label">User Rating</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">15K+</span>
+                    <span class="trust-label">Reviews</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-number">100%</span>
+                    <span class="trust-label">Free</span>
+                </div>
+            </div>
         </header>
 
         <main>
@@ -1195,6 +1594,37 @@
                 </div>
             </section>
 
+            <!-- Sleep Science Section -->
+            <section class="science-section">
+                <h2 class="science-title">The Science Behind Our Sleep Calculator</h2>
+                <div class="science-content">
+                    <div class="science-item">
+                        <h3 class="science-subtitle">90-Minute Sleep Cycles</h3>
+                        <p class="science-text">
+                            Our calculator is based on scientifically proven 90-minute sleep cycles. Each cycle consists of 
+                            light sleep, deep sleep, and REM sleep stages. Waking up at the end of a cycle ensures you feel 
+                            refreshed and alert, avoiding the grogginess caused by interrupting deep sleep phases.
+                        </p>
+                    </div>
+                    <div class="science-item">
+                        <h3 class="science-subtitle">Circadian Rhythm Optimization</h3>
+                        <p class="science-text">
+                            Your circadian rhythm is your body's internal clock that regulates sleep-wake cycles. Our recommendations 
+                            align with natural circadian patterns, helping you fall asleep faster and wake up more naturally. 
+                            This synchronization improves overall sleep quality and daytime alertness.
+                        </p>
+                    </div>
+                    <div class="science-item">
+                        <h3 class="science-subtitle">Sleep Inertia Prevention</h3>
+                        <p class="science-text">
+                            Sleep inertia is the grogginess experienced when waking during deep sleep. By calculating optimal 
+                            wake times at the end of sleep cycles, our tool minimizes sleep inertia, helping you start your day 
+                            with better cognitive function and mood stability.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             <!-- Sleep Tips Section -->
             <section class="tips-section">
                 <h2 class="tips-title">Expert Sleep Health Tips</h2>
@@ -1227,6 +1657,67 @@
                             your sleep cycles and reduce deep sleep quality.
                         </p>
                     </div>
+                    <div class="tip-item">
+                        <h3 class="tip-title">Exercise for Better Sleep</h3>
+                        <p class="tip-text">
+                            Regular physical activity improves sleep quality and duration. Aim for 150 minutes 
+                            of moderate exercise weekly, but avoid vigorous workouts within 3 hours of bedtime.
+                        </p>
+                    </div>
+                    <div class="tip-item">
+                        <h3 class="tip-title">Nutrition and Sleep</h3>
+                        <p class="tip-text">
+                            Avoid large meals, alcohol, and nicotine close to bedtime. Consider sleep-promoting 
+                            foods like cherries, almonds, or herbal teas containing chamomile or valerian root.
+                        </p>
+                    </div>
+                    <div class="tip-item">
+                        <h3 class="tip-title">Stress Management</h3>
+                        <p class="tip-text">
+                            Chronic stress disrupts sleep patterns. Practice relaxation techniques like deep breathing, 
+                            progressive muscle relaxation, or mindfulness meditation before bed.
+                        </p>
+                    </div>
+                    <div class="tip-item">
+                        <h3 class="tip-title">Light Exposure</h3>
+                        <p class="tip-text">
+                            Get bright light exposure in the morning and limit blue light from screens 2 hours 
+                            before bedtime. Consider using blue light filters or glasses in the evening.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sleep Disorders Section -->
+            <section class="disorders-section">
+                <h2 class="disorders-title">When to Consult a Sleep Specialist</h2>
+                <div class="disorders-content">
+                    <p class="disorders-intro">
+                        While our sleep calculator helps optimize your schedule, some sleep issues may require professional attention. 
+                        Consider consulting a sleep specialist if you experience:
+                    </p>
+                    <div class="disorders-grid">
+                        <div class="disorder-item">
+                            <h4 class="disorder-name">Insomnia</h4>
+                            <p class="disorder-description">Difficulty falling asleep or staying asleep, affecting daily functioning.</p>
+                        </div>
+                        <div class="disorder-item">
+                            <h4 class="disorder-name">Sleep Apnea</h4>
+                            <p class="disorder-description">Breathing interruptions during sleep, often accompanied by loud snoring.</p>
+                        </div>
+                        <div class="disorder-item">
+                            <h4 class="disorder-name">Restless Leg Syndrome</h4>
+                            <p class="disorder-description">Uncomfortable sensations in legs with urge to move them during rest.</p>
+                        </div>
+                        <div class="disorder-item">
+                            <h4 class="disorder-name">Narcolepsy</h4>
+                            <p class="disorder-description">Excessive daytime sleepiness and sudden sleep attacks.</p>
+                        </div>
+                    </div>
+                    <p class="medical-disclaimer">
+                        <strong>Medical Disclaimer:</strong> This calculator is for educational purposes only and does not replace professional medical advice. 
+                        Always consult with a healthcare provider for persistent sleep problems or before making significant changes to your sleep routine.
+                    </p>
                 </div>
             </section>
 

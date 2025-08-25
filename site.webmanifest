@@ -1,0 +1,26 @@
+
+{
+    "name": "SleepCycle.io - Best Sleep Cycle Calculator",
+    "short_name": "SleepCycle.io",
+    "description": "The world's best sleep cycle calculator. Calculate perfect bedtime and wake up times with science-based optimization.",
+    "icons": [
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0f0f23",
+    "theme_color": "#0f0f23",
+    "orientation": "portrait-primary",
+    "categories": ["health", "lifestyle", "productivity"],
+    "lang": "en-US",
+    "dir": "ltr"
+}

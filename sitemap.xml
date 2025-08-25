@@ -1,0 +1,22 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+    <url>
+        <loc>https://sleepcycle.io/</loc>
+        <lastmod>2024-12-28</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://sleepcycle.io/attached_assets/logo-sleepcyclecalculator1_1756129755862.jpg</image:loc>
+            <image:caption>SleepCycle.io - Best Sleep Cycle Calculator Online</image:caption>
+            <image:title>Sleep Cycle Calculator Logo</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://sleepcycle.io/attached_assets/favicon_1756129761225.png</image:loc>
+            <image:caption>SleepCycle.io Favicon</image:caption>
+            <image:title>Sleep Calculator Icon</image:title>
+        </image:image>
+    </url>
+</urlset>
