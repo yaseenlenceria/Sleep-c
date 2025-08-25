@@ -1,12 +1,42 @@
 
 {
     "name": "SleepCycle.io - Best Sleep Cycle Calculator",
-    "short_name": "SleepCycle.io",
+    "short_name": "SleepCycle",
     "description": "The world's best sleep cycle calculator. Calculate perfect bedtime and wake up times with science-based optimization.",
     "icons": [
         {
             "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "72x72",
+            "type": "image/png"
+        },
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "96x96",
+            "type": "image/png"
+        },
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "128x128",
+            "type": "image/png"
+        },
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "144x144",
+            "type": "image/png"
+        },
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "152x152",
+            "type": "image/png"
+        },
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
             "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "./attached_assets/favicon_1756129761225.png",
+            "sizes": "384x384",
             "type": "image/png"
         },
         {
@@ -18,9 +48,39 @@
     "start_url": "/",
     "display": "standalone",
     "background_color": "#0f0f23",
-    "theme_color": "#0f0f23",
+    "theme_color": "#00d4ff",
     "orientation": "portrait-primary",
-    "categories": ["health", "lifestyle", "productivity"],
+    "categories": ["health", "lifestyle", "productivity", "medical"],
     "lang": "en-US",
-    "dir": "ltr"
+    "dir": "ltr",
+    "scope": "/",
+    "prefer_related_applications": false,
+    "display_override": ["standalone", "minimal-ui"],
+    "launch_handler": {
+        "client_mode": "navigate-existing"
+    },
+    "shortcuts": [
+        {
+            "name": "Calculate Bedtime",
+            "short_name": "Bedtime",
+            "description": "Find your perfect bedtime",
+            "url": "/#calculateBedtime",
+            "icons": [{ "src": "./attached_assets/favicon_1756129761225.png", "sizes": "192x192" }]
+        },
+        {
+            "name": "Calculate Wake Time",
+            "short_name": "Wake Time",
+            "description": "Find your perfect wake time",
+            "url": "/#calculateWakeTime",
+            "icons": [{ "src": "./attached_assets/favicon_1756129761225.png", "sizes": "192x192" }]
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "./attached_assets/logo-sleepcyclecalculator1_1756129755862.jpg",
+            "sizes": "540x720",
+            "type": "image/jpeg",
+            "form_factor": "narrow"
+        }
+    ]
 }
