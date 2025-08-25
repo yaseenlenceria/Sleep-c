@@ -1,0 +1,25 @@
+sleepytime
+sleepytime
+Privacy Policy
+tl;dr - sleepytime collects minimal product usage data to improve the app, but never collects personally identifiable information. User data is kept anonymous, is never sold or shared with third parties, and is stored securely.
+
+1. Information Collection:
+sleepytime does not collect personally identifiable information such as, but not limited to, your name, contact number, location address, email address or payment information, unless you explicitly provide it.
+
+However, we do collect product usage data. This consists of non-personally identifiable information that relates to the use of our app, inclusive but not limited to the features used, time spent on the app, and any problems or errors encountered. This minimal data collection is required to improve the overall functionality of our app and enhance your user experience. By using the sleepytime website or mobile app, you consent to the collection of this data.
+
+2. Use of Information:
+The non-personally identifiable product usage data collected is used for the sole purpose of improving the sleepytime app. We use this data to analyze usage trends, identify and fix technical issues, improve user interfaces, and refine the overall user experience.
+
+The aggregated, de-identified data that we collect cannot be used to personally identify any individual user, ensuring the utmost protection of your privacy.
+
+3. Security:
+While no digital platform can guarantee 100% secure data protection, atsleepytime we strive to protect your information to the best of our ability. We implement various security measures at different levels to ensure data safety. The collected information is stored securely and is accessible only to authorized personnel.
+
+4. Policy Changes:
+Our Privacy Policy may change from time to time. Any changes will be updated in this document, and we advise users to periodically review our Privacy Policy for any updates.
+
+5. Contact Us:
+If you have any questions about our privacy policy, please contact us at legal@sleepytime.cc.
+
+Please note, by continuing to use our app, you agree to this privacy policy and our practices regarding data collection and usage.
