@@ -1159,6 +1159,235 @@
             font-weight: 600;
         }
 
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-primary);
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Modal/Popup Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid var(--accent-primary);
+            box-shadow: var(--shadow-large);
+            position: relative;
+            animation: slideInScale 0.4s var(--animation-bounce);
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--secondary-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.875rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
+        }
+
+        .form-disclaimer {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        .terms-content {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 1rem;
+        }
+
+        .terms-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .terms-content::-webkit-scrollbar-track {
+            background: var(--secondary-bg);
+            border-radius: 3px;
+        }
+
+        .terms-content::-webkit-scrollbar-thumb {
+            background: var(--accent-primary);
+            border-radius: 3px;
+        }
+
+        .terms-section {
+            margin-bottom: 2rem;
+        }
+
+        .terms-section h3 {
+            color: var(--accent-primary);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .terms-section p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 2rem 1.5rem;
+                margin: 10px;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .terms-content {
+                max-height: 50vh;
+            }
+        }
+
         .hidden {
             display: none;
         }
@@ -1760,7 +1989,125 @@
             <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.9;">
                 <span class="footer-highlight">Rated #1 Sleep Calculator</span> | Science-Based Algorithm | Always Free | Trusted by 2M+ Users Monthly
             </p>
+            <div class="footer-links">
+                <a href="#" class="footer-link" onclick="openFeedbackModal()">Send Feedback</a>
+                <a href="#" class="footer-link" onclick="openTermsModal()">Terms of Use</a>
+                <a href="#" class="footer-link" onclick="openPrivacyModal()">Privacy Policy</a>
+                <a href="mailto:support@sleepcycle.io" class="footer-link">Contact Us</a>
+            </div>
         </footer>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeFeedbackModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">We'd love to hear your feedback!</h2>
+                <p class="modal-subtitle">Help us improve SleepCycle.io</p>
+            </div>
+            <form id="feedbackForm" onsubmit="submitFeedback(event)">
+                <div class="form-group">
+                    <label class="form-label" for="feedbackEmail">Email address</label>
+                    <input type="email" id="feedbackEmail" class="form-input" placeholder="sleepy@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="feedbackMessage">Message</label>
+                    <textarea id="feedbackMessage" class="form-input form-textarea" placeholder="I love this site!" required></textarea>
+                </div>
+                <button type="submit" class="form-submit">Send feedback</button>
+                <p class="form-disclaimer">
+                    By sending feedback, you agree to our <a href="#" onclick="openPrivacyModal()" style="color: var(--accent-primary);">Privacy Policy</a> and <a href="#" onclick="openTermsModal()" style="color: var(--accent-primary);">Terms of Service</a>.<br><br>
+                    Need to get in touch directly? Email us at <a href="mailto:support@sleepcycle.io" style="color: var(--accent-primary);">support@sleepcycle.io</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Terms of Use Modal -->
+    <div class="modal-overlay" id="termsModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeTermsModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Terms of Use</h2>
+                <p class="modal-subtitle">SleepCycle.io Terms and Conditions</p>
+            </div>
+            <div class="terms-content">
+                <div class="terms-section">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By downloading or using the SleepCycle.io app or website, these terms will automatically apply to you. Please read them carefully before using our service.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>2. Intellectual Property</h3>
+                    <p>You're not allowed to copy, or modify the app, any part of the app, or our trademarks in any way. You're not allowed to attempt to extract the source code of the app, and you also shouldn't try to translate the app into other languages, or make derivative versions.</p>
+                    <p>The app itself, and all the trade marks, copyright, database rights and other intellectual property rights related to it belong to SleepCycle.io.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>3. Use of Service</h3>
+                    <p>SleepCycle.io is committed to ensuring that the app is as useful and efficient as possible. We reserve the right to make changes to the app or to charge for its services, at any time and for any reason.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>4. Medical Disclaimer</h3>
+                    <p>This calculator is for educational purposes only and does not replace professional medical advice. Always consult with a healthcare provider for persistent sleep problems.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>5. Data and Privacy</h3>
+                    <p>We collect minimal, anonymous usage data to improve our service. No personally identifiable information is stored or shared with third parties.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>6. Service Availability</h3>
+                    <p>We cannot guarantee that the service will be available 100% of the time. We may experience technical issues or perform maintenance that temporarily affects availability.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>7. Changes to Terms</h3>
+                    <p>We may update our Terms of Use from time to time. We will notify you of any changes by posting the new Terms of Use on this page.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>8. Contact Information</h3>
+                    <p>If you have any questions about these Terms of Use, please contact us at legal@sleepcycle.io</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closePrivacyModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Privacy Policy</h2>
+                <p class="modal-subtitle">How we protect your privacy</p>
+            </div>
+            <div class="terms-content">
+                <div class="terms-section">
+                    <h3>TL;DR</h3>
+                    <p>SleepCycle.io collects minimal product usage data to improve the app, but never collects personally identifiable information. User data is kept anonymous, is never sold or shared with third parties, and is stored securely.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>1. Information Collection</h3>
+                    <p>SleepCycle.io does not collect personally identifiable information such as, but not limited to, your name, contact number, location address, email address or payment information, unless you explicitly provide it.</p>
+                    <p>However, we do collect product usage data. This consists of non-personally identifiable information that relates to the use of our app, inclusive but not limited to the features used, time spent on the app, and any problems or errors encountered. This minimal data collection is required to improve the overall functionality of our app and enhance your user experience.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>2. Use of Information</h3>
+                    <p>The non-personally identifiable product usage data collected is used for the sole purpose of improving the SleepCycle.io app. We use this data to analyze usage trends, identify and fix technical issues, improve user interfaces, and refine the overall user experience.</p>
+                    <p>The aggregated, de-identified data that we collect cannot be used to personally identify any individual user, ensuring the utmost protection of your privacy.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>3. Security</h3>
+                    <p>While no digital platform can guarantee 100% secure data protection, at SleepCycle.io we strive to protect your information to the best of our ability. We implement various security measures at different levels to ensure data safety. The collected information is stored securely and is accessible only to authorized personnel.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>4. Policy Changes</h3>
+                    <p>Our Privacy Policy may change from time to time. Any changes will be updated in this document, and we advise users to periodically review our Privacy Policy for any updates.</p>
+                </div>
+                <div class="terms-section">
+                    <h3>5. Contact Us</h3>
+                    <p>If you have any questions about our privacy policy, please contact us at legal@sleepcycle.io</p>
+                    <p>Please note, by continuing to use our app, you agree to this privacy policy and our practices regarding data collection and usage.</p>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -2077,6 +2424,73 @@
                     block: 'center'
                 });
             });
+        });
+
+        // Modal functionality
+        function openFeedbackModal() {
+            document.getElementById('feedbackModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openTermsModal() {
+            document.getElementById('termsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTermsModal() {
+            document.getElementById('termsModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openPrivacyModal() {
+            document.getElementById('privacyModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePrivacyModal() {
+            document.getElementById('privacyModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('feedbackEmail').value;
+            const message = document.getElementById('feedbackMessage').value;
+            
+            // Simulate feedback submission
+            alert('Thank you for your feedback! We appreciate your input and will use it to improve SleepCycle.io. 🌙');
+            
+            // Reset form
+            document.getElementById('feedbackForm').reset();
+            closeFeedbackModal();
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal-overlay');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const activeModal = document.querySelector('.modal-overlay.active');
+                if (activeModal) {
+                    activeModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
         });
 
         // Simplified performance-optimized effects
